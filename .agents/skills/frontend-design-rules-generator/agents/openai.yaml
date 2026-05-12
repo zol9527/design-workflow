@@ -1,6 +1,6 @@
 interface:
   display_name: "Frontend Design Rules Generator"
-  short_description: "生成可持久化的前端开发 rules"
-  default_prompt: "Use $frontend-design-rules-generator to generate a persistent AI frontend development rules document for this project."
+  short_description: "生成可持久化的前端设计系统 rules"
+  default_prompt: "Use $frontend-design-rules-generator to generate a persistent AI design-system rules document for this project, focused on visual tokens, components, states, responsive behavior, accessibility, theming, and visual QA."
 policy:
   allow_implicit_invocation: true

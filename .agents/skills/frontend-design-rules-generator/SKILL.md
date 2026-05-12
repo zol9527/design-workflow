@@ -1,97 +1,135 @@
 ---
 name: frontend-design-rules-generator
-description: Use when generating persistent frontend product development rules, AI prompts, or memory-ready UI engineering guidelines for web apps, mini-programs, dashboards, admin systems, or Next.js/shadcn projects. Produces detailed reusable rules documents similar to docs/design/ai-prompt.md, covering product context, design tokens, page templates, states, components, accessibility, responsive behavior, data fetching, forms, security, performance, testing, and code implementation constraints.
+description: Use when generating persistent AI rules, prompts, or memory-ready guidelines for a frontend design system. Focuses on design-system boundaries and completeness: product design context, visual language, design tokens, typography, spacing, layout grid, responsive behavior, components, interaction states, accessibility, motion, data visualization, content style, theming, implementation handoff, and visual QA. Do not use for broad frontend architecture, backend architecture, data-fetching strategy, security policy, or repository structure except where those details directly affect design-system implementation.
 ---
 
 # Frontend Design Rules Generator
 
-Use this skill to generate a reusable frontend design and development rules document for AI agents.
+Use this skill to generate or revise reusable AI rules for a project-specific frontend design system.
 
 The output should be suitable for:
 
 - adding to persistent agent memory or `rules/`;
-- saving as `docs/design/ai-prompt.md`;
-- pasting directly into Claude, GPT, Codex, OpenCode, or other AI coding agents;
-- constraining future UI generation so pages remain visually consistent, usable, secure, and maintainable.
+- saving as a design-system rules document;
+- pasting into Claude, GPT, Codex, OpenCode, or another AI coding agent;
+- constraining future UI generation so screens remain visually consistent, usable, accessible, and implementable.
 
-Do not treat this skill as a request to immediately implement a page. Its main job is to produce a detailed, reusable rules/prompt document.
+This is **not** a page implementation skill and **not** a general frontend architecture skill. Its job is to produce a durable design-system contract that future agents can follow when designing or implementing UI.
 
-## Core Intent
+## Scope Boundary
 
-Generate rules that tell an AI agent:
+### In Scope
 
-- what product it is designing for;
-- what users and business goals matter;
-- what visual system must be followed;
-- what page templates are allowed;
-- what component and state rules are required;
-- what accessibility, responsive, form, data, security, performance, and testing rules are required;
-- how to translate design into frontend code;
-- what must not be done.
+Generate rules for:
 
-The generated rules must be more specific than "make it look good". They should be concrete enough to guide repeated page generation across the same project.
+- product design intent and target users;
+- design-system boundary: what is global, what is page-specific, what is forbidden;
+- brand and visual temperament;
+- color tokens, semantic tokens, and chart palettes;
+- typography, heading hierarchy, text styles, and numeric typography;
+- spacing, layout grid, density, safe areas, and responsive behavior;
+- radius, border, shadow, elevation, and surfaces;
+- iconography, imagery, empty-state illustration rules, and media aspect ratios;
+- component anatomy and variants;
+- interaction states: hover, active, selected, focus, disabled, loading, empty, error, success, permission-like unavailable states;
+- forms as UI patterns: field layout, validation display, helper text, submit state, destructive confirmation;
+- navigation, app shell, page templates, dashboard/list/detail/settings patterns;
+- accessibility rules that affect UI design and component behavior;
+- motion and transition constraints;
+- content style for button labels, empty states, errors, status labels, and domain terminology;
+- design tokens and theming handoff to CSS variables, Tailwind theme, shadcn/ui variables, WXSS/rpx variables, or equivalent;
+- visual QA checklist and rendered verification requirements.
+
+### Out of Scope
+
+Do not make the core rules about:
+
+- backend architecture;
+- clean architecture layers;
+- database schema;
+- API design beyond UI-facing data shape examples;
+- auth implementation;
+- security policy beyond UI-visible safety patterns such as destructive confirmation, masking, or untrusted-content display states;
+- data-fetching architecture such as Server Components vs Client Components, SWR, query invalidation, or API adapter placement;
+- repository folder structure except for where design-system assets/tokens/components should live;
+- generic lint/typecheck/test strategy except rendered UI verification and design-system regression checks.
+
+If the source document contains those topics, extract only the parts that directly affect the design system and move the rest out of the core prompt.
 
 ## Input Discovery
 
-Before generating rules, collect or infer these fields. If the user provides files, read them first.
+Read project evidence before inventing defaults. Useful inputs include:
 
-### Product Context
+- existing design rules or AI prompts;
+- screenshots or live pages;
+- CSS variables, Tailwind config, theme files, shadcn/ui variables, WXSS variables;
+- component files that represent the desired system;
+- Figma/Paper Design notes;
+- brand assets, icons, typography choices;
+- domain vocabulary and common workflows.
 
-- Product name
-- Product type
-- Target users
-- Core business workflow
-- Platform: web, mobile web, WeChat mini-program, SaaS dashboard, admin system, marketplace, content app, etc.
-- Visual temperament: professional, restrained, dense, friendly, editorial, consumer, security-focused, education-focused, etc.
+Collect or infer the following fields:
 
-### Technical Context
+### Product and Usage Context
 
-- Framework: Next.js, React, Vue, Nuxt, UniApp, Taro, native WeChat mini-program, etc.
-- Language: TypeScript, JavaScript, CSS, SCSS, Tailwind CSS, WXSS, etc.
-- UI system: shadcn/ui, Radix, custom components, Vant, Ant Design, native mini-program components, etc.
-- Icon system: lucide-react, iconfont, SVG, platform-native icons.
-- Unit system: px, rem, rpx, Tailwind tokens.
-- Design canvas: desktop width, mobile width, mini-program 375px/750rpx, etc.
-- Data layer: Server Components, Client Components, fetch, SWR, TanStack Query, server actions, REST, GraphQL, local mock data.
-- Form stack: native forms, react-hook-form, zod, custom validators, platform-native forms.
-- Test stack: unit tests, component tests, Playwright/E2E, visual regression, typecheck, lint, build.
+- product name;
+- product type: SaaS admin, dashboard, mini-program, marketplace, content app, public site, internal tool, etc.;
+- target users and their working environment;
+- primary UI workflows;
+- target platforms and viewport range;
+- desired visual temperament;
+- density target: sparse, normal, dense, operational, editorial, consumer, etc.
 
-### Existing Design Evidence
+### Design-System Evidence
 
-Prefer real project evidence over generic defaults:
+- existing colors and tokens;
+- existing fonts and text hierarchy;
+- layout dimensions and grid behavior;
+- reusable component patterns;
+- state styling;
+- page templates already present;
+- screenshots that should be treated as visual source of truth.
 
-- design-system documents;
-- existing page screenshots;
-- existing CSS variables or Tailwind config;
-- component library files;
-- previous AI prompts;
-- product screenshots;
-- Figma/Paper Design constraints;
-- page code that already represents the desired style.
+### Implementation Surface
 
-If real evidence is missing, state that the generated rules include sensible defaults and should be refined after screenshots or tokens are available.
+Keep this narrow. Identify only what is needed to express the design system in code:
 
-## Output Format
+- styling mechanism: CSS variables, Tailwind, CSS Modules, SCSS, WXSS, inline tokens, etc.;
+- component base: shadcn/ui, Radix, Ant Design, Vant, native mini-program components, custom UI;
+- icon system;
+- unit system: px, rem, rpx, CSS variable scale;
+- token file or theme file location if known;
+- whether the rules are for design prompt only, implementation guidance, or persistent memory.
 
-Generate a Markdown document with this structure by default:
+If evidence is missing, state that the rules use placeholders or provisional defaults and should be refined after screenshots/tokens are available. Do not present invented values as confirmed facts.
+
+## Output Shape
+
+Generate Markdown in Chinese by default. Use this structure unless the user provides a stricter template:
 
 ```markdown
-# <产品名或项目名> — AI 前端开发规则
+# <产品名或项目名> — AI 设计系统规则
 
-> 此文档可直接交给 AI Agent 作为持久化前端开发约束。
-> 目标是让后续生成的页面在视觉、交互、状态、代码结构、安全性和可维护性上保持一致。
+> 此文档可直接交给 AI Agent 作为持久化设计系统约束。
+> 目标是让后续生成的页面在视觉语言、组件行为、交互状态、响应式和可访问性上保持一致。
 
 ---
 
 ## 核心提示词（复制使用）
 
 \`\`\`text
-你是一个资深前端设计师和前端工程师。
+你是一个资深产品设计师、Design System Designer 和前端 UI 工程师。
 
-请根据以下设计规则，为「<产品名>」设计或实现前端页面。
+请根据以下设计系统规则，为「<产品名>」设计或实现前端界面。
 
 ...
 \`\`\`
+
+---
+
+## 设计系统边界
+
+...
 
 ---
 
@@ -101,19 +139,7 @@ Generate a Markdown document with this structure by default:
 
 ---
 
-## 工具或平台特定补充
-
-...
-
----
-
-## 前端工程规则
-
-...
-
----
-
-## 代码落地约束
+## 平台或工具映射
 
 ...
 
@@ -124,515 +150,250 @@ Generate a Markdown document with this structure by default:
 ...
 ```
 
-The `核心提示词（复制使用）` block is the most important part. It must be self-contained and detailed enough to paste into an AI agent.
+The `核心提示词（复制使用）` block must be self-contained and detailed enough to paste into an AI agent. Keep implementation architecture out of that block unless it is needed to preserve design-system consistency.
 
-## Rules Document Requirements
+## Required Rule Sections
 
-### 1. Product Background
+### 1. Product Design Context
 
 Include:
 
-- 产品名称
-- 产品类型
-- 目标用户
-- 核心业务
-- 页面设计目标
-- 主要使用场景
+- 产品名称；
+- 产品类型；
+- 目标用户；
+- 核心 UI 工作流；
+- 主要使用场景；
+- 视觉气质；
+- 页面设计目标；
+- 密度与信息层级目标。
+
+This section should guide design decisions, not describe backend architecture.
+
+### 2. Design-System Boundary
+
+Explicitly define:
+
+- global rules that apply to all screens;
+- page-specific overrides that must stay outside global memory;
+- which values must come from tokens;
+- which components are canonical;
+- what kinds of one-off styling are forbidden;
+- what counts as a design-system exception and how to document it.
 
 Example:
 
 ```text
-### 产品背景
-- 产品名称：
-- 产品类型：
-- 目标用户：
-- 核心业务：
-- 使用场景：
+- 全局规则只定义色彩、字体、间距、组件状态和页面模板。
+- 具体页面的数据字段、API 字段和业务流程不得写入全局规则，除非它们影响通用组件形态。
+- 新增颜色、字号、阴影、圆角或组件变体时，必须先说明为什么现有系统无法覆盖。
 ```
 
-### 2. Technical Stack
+### 3. Color and Semantic Tokens
 
-Include concrete implementation constraints:
+Use structured tokens, not loose color descriptions.
 
-- framework and router model;
-- component system;
-- styling approach;
-- icon system;
-- unit conversion rules;
-- target devices and breakpoints;
-- whether generated code should be production code, mockup, or design prompt only.
+Cover:
 
-For mini-program rules, include canvas and unit constraints such as `375px` and `750rpx`.
+- brand/primary colors;
+- neutral colors;
+- surface colors;
+- border and divider colors;
+- semantic colors: success, warning, error, info, critical, neutral;
+- accent colors and when they are allowed;
+- chart or data-visualization palette when relevant;
+- disabled, focus, selected, hover, and active colors;
+- light/dark theme behavior if supported.
 
-For Next.js rules, include App Router, Server/Client Component boundaries if relevant, TypeScript types, Tailwind, and shadcn/ui usage.
+Rules must state:
 
-### 3. Color System
-
-Use a structured color system:
-
-- Primary: brand, CTA, active state, selected state, links, key metrics.
-- Neutral: page background, surface, border, primary text, secondary text, muted text.
-- Semantic: success, warning, error, info, critical.
-- Accent: optional, only for special CTA or product-specific emphasis.
-
-Rules must say:
-
-- where each color is allowed;
-- where each color is forbidden;
+- where each token is allowed;
+- where each token is forbidden;
 - whether new colors can be introduced;
-- how semantic colors differ from decorative colors.
+- how semantic tokens differ from decorative tokens;
+- whether raw hex values may appear in component code.
 
-If exact colors are unknown, generate named token placeholders instead of inventing final brand colors:
+Use placeholders when values are unknown:
 
 ```text
-Primary:
-- <primary> — 主按钮、Active 状态、关键 CTA
-
-Neutral:
-- <background> — 页面背景
-- <surface> — 卡片/面板背景
-- <border> — 边框/分割线
-- <text-primary> — 主要文字
-- <text-secondary> — 辅助文字
+--color-primary: <待确认> — 主按钮、Active 导航、关键 CTA
+--color-bg: <待确认> — 页面背景
+--color-surface: <待确认> — 卡片/面板背景
+--color-border: <待确认> — 边框/分割线
 ```
 
 ### 4. Typography System
 
 Generate a table with:
 
-- level;
-- font family;
-- font weight;
-- font size;
-- line height;
-- color;
-- usage.
+- role, token name, font family, weight, size, line height, letter spacing, color token, and usage.
 
 At minimum cover:
 
-- Brand / Logo
-- Page Title
-- Section Title
-- Card Title
-- Body
-- Caption
-- Label
-- Button
-- KPI / Metric, when the project has dashboards.
+- brand/logo, page title, section title, card title, body, body small, caption, label, button, link, status label, numeric/KPI text, and code/ID text.
 
-Rules must prevent arbitrary font sizes and unclear hierarchy.
+Rules must prevent arbitrary font sizes and unclear hierarchy. Include heading hierarchy only when semantic headings are relevant to the platform.
 
-### 5. Spacing System
-
-Define spacing for:
-
-- page horizontal padding;
-- section gaps;
-- card padding;
-- card gaps;
-- control internal gaps;
-- form field gaps;
-- table/list row height;
-- mobile safe areas if relevant.
-
-Prefer a 4px / 8px system for web and a matching rpx scale for mini-programs.
-
-### 6. Radius System
-
-Define radius for:
-
-- buttons;
-- inputs/search boxes;
-- tabs;
-- cards/panels;
-- thumbnails/images;
-- dialogs/sheets;
-- badges/tags.
-
-Rules must prohibit mixing unrelated radius styles on the same page.
-
-### 7. Border, Shadow, and Elevation
-
-Specify:
-
-- when to use border;
-- when shadow is allowed;
-- allowed shadow values if known;
-- whether ordinary cards may use gradients;
-- how overlays, modals, dropdowns, and tab bars express elevation.
-
-For admin, SaaS, security, data, and internal tools: prefer border, spacing, and background contrast over decorative shadows.
-
-### 8. Page Structure and Templates
-
-Generate reusable page patterns. Choose templates based on the product:
-
-- App Shell: sidebar, topbar, breadcrumb, page header, content container.
-- Dashboard: KPI cards, main chart, secondary panels, alert panel, data table.
-- List/Table: title, description, primary action, search, filters, table, pagination, row actions, bulk actions.
-- Detail: hero/header summary, status, metadata, tabs, information card, activity log, related records, danger zone.
-- Form: grouped fields, validation messages, save/cancel, danger actions.
-- Settings: section groups, tabs or secondary nav, sensitive settings, danger zone.
-- Mobile/Mini-program Home: header, search, banner, quick grid, sections, card list, bottom tab bar.
-- Feed: list/card stream, author metadata, media, interaction row, floating action.
-
-For each selected template, describe:
-
-- information order;
-- required regions;
-- primary action placement;
-- allowed component style;
-- required states.
-
-### 9. State Rules
-
-Always include these unless the target is purely static:
-
-- Loading: skeleton preferred over one global spinner.
-- Empty: explain the empty reason and provide a valid next action.
-- Error: explain what failed and provide retry or next step.
-- Disabled: visual reduction and no misleading actions.
-- Permission denied: explain missing permission and avoid unavailable CTAs.
-- Validation error: field-level message and repair guidance.
-- Success: toast, inline status, or visible state update.
-- Hover / active / selected: consistent interactive feedback.
-
-### 10. Component Rules
+### 5. Spacing, Layout, and Density
 
 Define:
 
-- allowed base components;
-- button variants and when to use each;
-- card/list/table styles;
-- form field layout;
-- badge/tag usage;
-- icon sizing and color;
-- modal/sheet/drawer behavior;
-- navigation/tab behavior.
+- base spacing scale, page padding, section gaps, grid gutters, card padding, form field gaps, list/table row height, toolbar spacing, density modes, safe areas, and scroll container behavior.
 
-For shadcn/ui projects, explicitly prefer shadcn primitives and lucide-react icons.
+Prefer a 4px or 8px system for web and a matching rpx scale for mini-programs. Include layout constraints that prevent overlap, clipped controls, and unstable resizing.
 
-For mini-program projects, explicitly handle tabBar, safe area, rpx conversion, WXSS limits, and native component constraints.
+### 6. Grid and Responsive Rules
 
-### 11. Code Implementation Constraints
+Cover:
 
-Rules should guide generated code, not only visual design.
+- design canvas, container widths, breakpoints, grid columns, common ratios, sidebar/topbar collapse, narrow table behavior, card/list stacking, media aspect ratios, wrapping/overflow, and touch target minimums.
 
-Include:
+Do not use viewport-width font scaling. Text must not overflow buttons, cards, tabs, or table cells.
 
-- component naming rules;
-- file organization;
-- data type definitions;
-- mock data shape;
-- API boundary expectations;
-- loading/error/empty state locations;
-- responsive behavior;
-- accessibility basics;
-- avoid giant single-file pages.
+### 7. Radius, Border, Shadow, and Elevation
 
-For Next.js App Router:
+Define tokens for:
 
-```text
-- app/ 放 route page
-- components/ui 放基础 UI
-- components/layout 放布局组件
-- components/<domain> 放业务组件
-- lib/ 放 API、工具函数、数据适配
-- types/ 放 TypeScript 类型
-- page.tsx 只负责路由级组织，不承载所有 UI 细节
-```
+- buttons, inputs/search boxes, tabs/segmented controls, cards/panels, thumbnails/images, dialogs/sheets, and badges/tags.
 
-For mini-program / UniApp:
+Specify when to use border, shadow, background contrast, blur, overlay, and elevation. For admin, SaaS, security, data, and internal tools, prefer border, spacing, and surface contrast over decorative shadows.
 
-```text
-- px 转 rpx 时按 375px = 750rpx
-- fixed 元素必须考虑顶部/底部安全区
-- 不依赖浏览器不支持的小程序 CSS 选择器
-- 不把 tabBar 误实现成普通页面元素，优先使用平台机制
-```
-
-### 12. Accessibility Rules
-
-Generate accessibility rules unless the target platform makes a rule impossible. Keep them practical and implementation-oriented.
+### 8. Iconography, Imagery, and Media
 
 Include:
 
-- semantic HTML or platform-native semantic components;
-- keyboard navigation for interactive controls on web;
-- visible focus states;
-- correct `label` / input / error relationships for forms;
-- `aria-label` or accessible text for icon-only buttons;
-- alt text rules for meaningful images;
-- decorative image handling;
-- color contrast requirements;
-- no information conveyed by color alone;
-- modal, drawer, dropdown, and toast accessibility expectations.
+- icon library, icon sizes, stroke/fill rules, color inheritance, icon-only button accessible names, decorative vs meaningful image rules, avatar/thumbnail rules, empty-state illustration style, media aspect ratios, and cropping behavior.
 
-For web apps:
+For lucide icons, prefer existing icons over custom SVGs when a matching icon exists.
 
-```text
-- Icon-only buttons must have accessible names.
-- Dialogs must trap focus and restore focus when closed.
-- Form fields must connect labels, descriptions, and errors.
-- Custom clickable elements must not replace native button/link semantics.
-```
+### 9. Motion and Interaction Feedback
 
-For mini-programs:
+Define:
 
-```text
-- 可点击区域不能过小。
-- 图标按钮必须有可理解的文字、label 或上下文。
-- 重要状态不能只靠颜色表达。
-```
+- duration tokens, easing tokens, hover/press/selected/active/focus/disabled behavior, drawer/modal/toast/menu transitions, skeleton behavior, and reduced-motion expectations.
 
-### 13. Responsive Layout Rules
+Operational tools should prioritize predictable rendering and fast scanning over decorative animation.
 
-Generate responsive rules for the target device range.
+### 10. Component System
 
-Include:
+For each relevant component, define anatomy, variants, sizes, states, and usage rules.
 
-- mobile, tablet, desktop breakpoints when applicable;
-- container max-width and page padding behavior;
-- sidebar collapse or drawer behavior;
-- table handling on small screens: horizontal scroll, compact list, or column priority;
-- sticky/fixed elements and safe-area behavior;
-- image/video aspect-ratio rules;
-- text wrapping and overflow rules;
-- touch target minimum size on mobile.
+Common components:
 
-Rules must explicitly prevent overlap, clipped buttons, unreadable tables, and viewport-width font scaling.
+- button, icon button, input/search/select/textarea, checkbox/radio/switch/slider, tabs/segmented control, card/panel, table/list, badge/status pill/tag, avatar, tooltip/popover/dropdown, modal/dialog/drawer/sheet, toast/inline alert, pagination, navigation, chart, and KPI widgets.
 
-### 14. Data Fetching and State Management Rules
+For shadcn/ui projects, state which shadcn primitives should be used and how local variants map to design tokens. For mini-program projects, handle native component limitations, `tabBar`, safe area, rpx conversion, and WXSS constraints.
 
-Generate rules for where data lives and how UI states are represented.
+### 11. Page Templates and Layout Patterns
 
-Include:
+Generate only templates relevant to the product:
 
-- expected data source and API boundary;
-- query/loading/error/empty ownership;
-- caching and refetch behavior when known;
-- mutation success and failure feedback;
-- optimistic update rules when appropriate;
-- pagination, search, filtering, sorting, and URL state;
-- permission and feature-flag handling;
-- local mock data shape matching future API responses.
+- App Shell, Dashboard, List/Table, Detail, Form, Settings, Mobile/Mini-program Home, Feed, Checkout, Auth, and Content/detail pages.
 
-For Next.js App Router:
+For each template, describe:
 
-```text
-- Server Components should handle static/server-readable data where practical.
-- Client Components should be used for interaction, browser APIs, local state, and client-side data hooks.
-- Do not move an entire page to `"use client"` only because one widget is interactive.
-- Keep API adapters and data mapping outside low-level UI components.
-```
+- information order, required regions, primary action placement, component style, state handling, and responsive behavior.
 
-For SWR / TanStack Query projects:
+Keep page-specific business fields in a separate section so they do not pollute global design-system memory.
 
-```text
-- Query keys must be stable and include filters/pagination.
-- Loading, empty, and error states must be represented near the consuming surface.
-- Mutations must invalidate or update relevant queries after success.
-```
+### 12. State Rules
 
-### 15. Form Rules
+Always include state rules unless the output is purely static:
 
-Generate form rules for create, edit, settings, checkout, login, search, and filtering flows.
+- loading, empty, error, disabled, unavailable/permission-like, validation error, success, hover, focus, active, selected, pending/submitting, and visible transient states.
 
-Include:
+State rules should specify visual treatment, copy pattern, and valid next action.
 
-- schema validation strategy, such as zod or platform validators;
-- field-level validation messages;
-- submit loading state;
-- duplicate-submit protection;
-- disabled and read-only behavior;
-- dirty state and unsaved-change warnings when needed;
-- destructive action confirmation;
-- server-side error mapping back to fields;
-- password, token, API key, and sensitive input handling.
+### 13. Forms as Design-System Patterns
 
-For React projects:
+Include UI rules for:
 
-```text
-- Prefer react-hook-form + schema validation when the project already uses it.
-- Validation errors should appear near the related field.
-- Submit buttons must show pending state and prevent duplicate submissions.
-```
+- label placement, required/optional markers, helper text, field-level errors, grouped fields, submit/cancel placement, pending state, duplicate-submit UI, destructive confirmation, sensitive field masking, and server-error display as UI behavior.
 
-### 16. Security Rules
+Avoid turning this into a form library or validation architecture guide unless the user explicitly asks.
 
-Generate frontend security rules when the product handles user data, auth, HTML content, redirects, uploads, payments, admin actions, or API keys.
+### 14. Accessibility and Usability
 
-Include:
+Include practical UI rules:
 
-- XSS prevention;
-- `dangerouslySetInnerHTML` restrictions;
-- URL and redirect validation;
-- file upload restrictions and preview safety;
-- auth and permission boundaries;
-- token/cookie/localStorage rules;
-- CSRF considerations when cookie-based auth is used;
-- sensitive data masking;
-- no secrets in client bundles;
-- destructive action confirmation and audit visibility.
+- semantic HTML or platform-native semantics, keyboard navigation on web, visible focus states, label/input/error relationships, icon-only accessible names, meaningful alt text, decorative image handling, contrast, non-color-only status, modal/drawer/dropdown focus behavior, touch target size, and readable text.
 
-Rules must state that frontend hiding is not authorization. Sensitive operations require server-side permission enforcement.
+### 15. Data Visualization
 
-Example:
+When the product has metrics or charts, include:
 
-```text
-- Do not render untrusted HTML unless it has been sanitized by an approved sanitizer.
-- Do not store long-lived sensitive tokens in localStorage unless the project explicitly accepts that risk.
-- Do not trust client-side role checks as the only permission boundary.
-```
+- chart color sequence, positive/negative color semantics, axis/grid/tooltip/legend styling, empty/loading/error chart states, KPI formatting, trend indicators, density, and label truncation.
 
-### 17. Performance Rules
+### 16. Content Style
 
-Generate performance rules appropriate to the platform.
+Generate rules for user-facing UI text:
 
-Include:
+- button labels use clear verbs, destructive actions name consequences, empty states explain reason and next action, errors say what failed and how to recover, success messages confirm completed action, and status/domain vocabulary stays consistent.
 
-- image optimization and explicit dimensions/aspect ratio;
-- lazy loading for below-the-fold heavy content;
-- dynamic import for heavy widgets;
-- list virtualization or pagination for large lists;
-- avoid unnecessary client components;
-- stable keys for list rendering;
-- avoid expensive recalculation in render;
-- bundle size awareness;
-- Core Web Vitals or platform-equivalent checks;
-- animation performance constraints.
+### 17. Token and Theme Handoff
 
-For dashboards and admin tools, prefer predictable rendering and fast scanning over ornamental animation.
+Define how design values become implementable tokens:
 
-### 18. Testing and Verification Rules
+- CSS variable naming, Tailwind theme mapping, shadcn/ui variable mapping, mini-program rpx/WXSS variable mapping, theme modes, token extension process, and raw-value restrictions.
 
-Generate verification rules that tell the agent what must be checked before completion.
+This is the main allowed implementation section. Keep it focused on design-system implementation, not application architecture.
 
-Include:
+### 18. Platform-Specific Design Constraints
 
-- typecheck;
-- lint;
-- unit or component tests when relevant;
-- E2E or smoke tests for critical flows;
-- visual verification for UI changes;
-- responsive viewport checks;
-- accessibility checks where possible;
-- build verification;
-- screenshot comparison when the task is visual.
+Add only relevant platform constraints:
 
-Make rules command-aware when the project has a `Makefile`, `package.json`, or documented scripts. Prefer existing project commands.
+- Web/Next.js: semantic HTML, responsive desktop/mobile behavior, shadcn/Radix mapping, browser rendering verification.
+- WeChat mini-program/UniApp: `375px = 750rpx`, safe areas, native navigation/tabBar behavior, WXSS support limits, DevTools visual verification.
+- Dashboard/admin: dense but readable information hierarchy, table scanning, restrained motion, predictable states.
+- Consumer/content: imagery, typography rhythm, card/list hierarchy, sharing or reading flows.
 
-Example:
+### 19. Negative Rules
 
-```text
-- 修改 UI 后必须在至少一个桌面宽度和一个移动宽度检查渲染结果。
-- 不能用 build 通过代替页面运行时验证。
-- 如果项目有 Makefile，优先查看并使用 make 暴露的命令。
-```
+Add a strong "不要做的事" section. Include project-specific restrictions and general design-system hygiene:
 
-### 19. Interaction Copy Rules
-
-Generate rules for user-facing text.
-
-Include:
-
-- button text should be short action verbs;
-- destructive actions must be explicit;
-- empty states should explain next action;
-- error messages should identify what failed and how to recover;
-- success messages should confirm the completed action;
-- avoid vague labels such as "Submit" when a domain-specific verb is clearer;
-- keep product terminology consistent.
-
-### 20. Design Token and Theming Rules
-
-Generate rules for how visual values become code.
-
-Include:
-
-- CSS variables, Tailwind theme tokens, design-system constants, or platform variables;
-- token naming conventions;
-- light/dark mode behavior if supported;
-- brand theme constraints;
-- semantic tokens over raw color usage;
-- no one-off values unless the design system explicitly allows them.
-
-For Tailwind projects:
-
-```text
-- Prefer configured theme tokens and CSS variables over arbitrary raw values.
-- Arbitrary values are allowed only when matching an existing design token or unavoidable layout constraint.
-```
-
-### 21. Documentation and Memory Rules
-
-When the generated rules are intended for persistent memory, make them concise but complete.
-
-Include:
-
-- stable rules that should apply across future sessions;
-- project-specific values and constraints;
-- avoid volatile implementation details unless they are central to the workflow;
-- include "when to apply" and "when not to apply" if the rules are project-specific;
-- separate general frontend rules from product-specific overrides.
-
-### 22. Negative Rules
-
-Add a strong "不要做的事" section. It should include project-specific restrictions and general frontend hygiene:
-
-- do not introduce colors outside the system;
-- do not use heavy shadows unless allowed;
-- do not mix multiple UI libraries;
+- do not introduce colors, fonts, sizes, shadows, radii, or spacing outside the system;
+- do not mix multiple UI libraries visually;
+- do not use marketing hero layouts for operational tools unless requested;
 - do not use gradients as ordinary card backgrounds unless specified;
-- do not let button text overflow;
-- do not make mobile text too small;
-- do not hide important states;
-- do not put all code into one huge page file;
-- do not use marketing hero layouts for operational tools unless requested.
-- do not rely on frontend-only permission checks for sensitive actions;
-- do not render untrusted HTML directly;
-- do not store secrets or private API keys in client-side code;
-- do not skip responsive and rendered verification for visual changes.
+- do not rely on color alone for status;
+- do not let text overflow controls;
+- do not hide loading/empty/error states;
+- do not put page-specific business fields into global design rules;
+- do not turn design-system rules into backend/API/security architecture rules.
 
-### 23. Quality Checklist
+### 20. Quality Checklist
 
 End with a checklist covering:
 
-- product fit;
-- visual tokens;
-- typography;
-- spacing;
-- state completeness;
-- component consistency;
-- responsive behavior;
-- accessibility;
-- data fetching and state ownership;
-- form validation and submission behavior;
-- security boundaries;
-- performance risks;
-- test and verification commands;
-- code structure;
-- API boundary;
-- accessibility and usability;
-- rendered verification.
+- design-system boundary, product fit, color tokens, typography, spacing/grid, radius/border/shadow, components, states, forms as UI patterns, responsive behavior, accessibility, data visualization, content style, token/theme mapping, rendered verification, and separation of page-specific rules.
 
 ## Style Requirements
 
-- Write the generated rules in Chinese by default, unless the user asks otherwise.
-- Use concrete values when project evidence provides them.
-- Use placeholders when values are unknown; do not invent fake brand tokens as facts.
-- Prefer tables for design tokens.
+- Write generated rules in Chinese by default unless the user asks otherwise.
+- Use concrete values only when project evidence provides them.
+- Use placeholders for unknown values; do not invent fake brand tokens as facts.
+- Prefer tables for tokens, typography, spacing, component variants, and breakpoints.
 - Include a copy-ready fenced `text` prompt block.
-- Make the rules persistent-memory friendly: clear, direct, and stable.
-- Avoid long theoretical explanations inside the generated rules; make them operational.
-- Include engineering rules when the user asks for frontend development rules, not just visual prompt rules.
-- Keep page-specific examples separated from global rules so persistent memory does not become too narrow.
+- Make the result persistent-memory friendly: stable, operational, and not tied to one temporary page.
+- Keep design-system rules separate from page-specific examples.
+- Remove or quarantine broad engineering architecture content unless it directly affects design-system implementation.
+- Use direct rules rather than long theory.
+
+## Revision Workflow
+
+When revising an existing rules document:
+
+1. Identify sections that are design-system core, page-specific, or out of scope.
+2. Preserve confirmed design evidence such as tokens, typography, layout dimensions, component styles, and screenshots.
+3. Move route/data/security/test architecture out of the core prompt unless it changes UI behavior.
+4. Add missing design-system dimensions: boundary, density, grid, motion, imagery, data visualization, content style, token handoff, and visual QA.
+5. Keep the final document copy-ready for AI agents.
 
 ## Completion Criteria
 
 Before finishing, verify:
 
-- `SKILL.md` or generated rules document has a copy-ready core prompt.
-- The rules cover visual system, page templates, states, components, accessibility, responsive behavior, data fetching, forms, security, performance, testing, code constraints, and negative rules.
-- The output can be added directly to persistent memory or a `rules/` directory.
-- The generated rules are not tied to one page unless the user explicitly asked for page-specific rules.
+- `SKILL.md` or generated rules output has a copy-ready core prompt requirement.
+- The rules focus on design-system generation and implementation, not broad technical architecture.
+- The required sections cover visual system, tokens, typography, spacing, layout, components, states, responsive behavior, accessibility, motion, content style, theming, and visual QA.
+- Page-specific examples are separated from global rules.
+- Out-of-scope architecture content is removed, minimized, or explicitly marked as UI-facing only.
